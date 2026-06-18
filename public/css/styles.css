@@ -1937,6 +1937,48 @@ body.zombie-phase .gs-pin--reached .gs-pin-dot {
   letter-spacing: .08em; padding: .7rem;
 }
 
+/* ===== MOBILE POLISH ===== */
+@media (max-width: 520px) {
+  #app { padding: 1.25rem .75rem 2.5rem; }
+
+  .card { padding: 1rem .85rem; }
+  .mission-card { padding: 1rem .85rem; }
+
+  /* Leaderboard rækker — tættere på mobil */
+  .lb-row { padding: .65rem .75rem; gap: .55rem; }
+  .lb-trend { display: none; }
+  .lb-steps-total { font-size: .85rem; }
+  .lb-steps-today { font-size: .65rem; }
+
+  /* Skridt-input — stak vertikalt på mobil */
+  .step-form-row { flex-direction: column; align-items: stretch; gap: .55rem; }
+  .step-number-input { max-width: 100%; font-size: 1.25rem; }
+  .step-form-row .btn { width: 100%; }
+
+  /* Day-pills — lidt mindre */
+  .day-pill { width: 28px; height: 28px; font-size: .72rem; }
+
+  /* Profil-editor swatches */
+  .pe-swatch { width: 28px; height: 28px; }
+
+  /* Topbar mere kompakt */
+  .topbar-inner { padding: 0 .85rem; height: 50px; }
+  .logo { font-size: 1.2rem; }
+  .logo-tag { display: none; }
+}
+
+@media (max-width: 380px) {
+  /* Meget små skærme — gem status-pill */
+  .lb-status { display: none; }
+  .lb-steps { min-width: 64px; }
+
+  /* Leaderboard section header — stak hvis pladsen er trang */
+  .lb-section-header { flex-wrap: wrap; gap: .4rem; }
+
+  /* Player-select grid — 2 kolonner i stedet for 3 */
+  .player-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* ===== KARAKTER CUSTOMISATION SWATCHES ===== */
 
 .pe-swatches {

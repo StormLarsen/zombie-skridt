@@ -250,12 +250,12 @@ async function renderPlayerDay(app, gameId, playerId, requestedDay) {
           <span class="ps-icon">🧟</span>
           <div>
             <strong>DU ER INFICERET</strong>
-            <div class="ps-sub">Gå mere end de normale — smitten spreder sig til dem der går færre skridt end dig!</div>
+            <div class="ps-sub">Den hurtigste zombie sætter smitte-grænsen — normals med færre daglige skridt inficeres!</div>
           </div>
         </div>`
       : `<div class="personal-status safe">
           <span class="ps-icon">✓</span>
-          <div><strong>DU ER NORMAL — Plads ${myRow.rank}</strong><div class="ps-sub">Hold dig over den hurtigste zombie i dag — ellers inficeres du!</div></div>
+          <div><strong>DU ER NORMAL — Plads ${myRow.rank}</strong><div class="ps-sub">Gå flere daglige skridt end den hurtigste zombie — ellers inficeres du!</div></div>
         </div>`
   ) : `<div class="personal-status pending">
     <span class="ps-icon">🏃</span>
