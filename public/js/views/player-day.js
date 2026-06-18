@@ -293,11 +293,21 @@ async function renderPlayerDay(app, gameId, playerId, requestedDay) {
         <p id="step-error" class="step-error" style="display:none">Indtast venligst et gyldigt antal skridt (0–100.000)</p>
       </div>`;
 
+  // Bestem om animationen skal spille denne indlæsning
+  const animKey     = `anim_seen_${gameId}_${playerId}`;
+  const lastSeen    = parseInt(localStorage.getItem(animKey) || '0', 10);
+  const animDay     = game.currentDay - 1;
+  const willAnimate = animDay >= 1 && animDay > lastSeen && requestedDay === game.currentDay;
+
   // Kortet viser gårsdagens positioner når spilleren allerede har indsendt skridt —
   // nye positioner afsløres kun via animationen næste dag.
+  // Når animationen ER ved at spille: vis nyligt inficerede som mennesker (prevStatus)
+  // så animationen korrekt kan transformere dem til zombier i fase 3.
   const gsRows = alreadySubmitted
     ? lbData.rows.map(r => ({ ...r, cumulativeSteps: r.prevCumulativeSteps ?? 0 }))
-    : lbData.rows;
+    : willAnimate
+      ? lbData.rows.map(r => r.flipped ? { ...r, status: r.prevStatus || 'normal', flipped: 0 } : r)
+      : lbData.rows;
 
   app.innerHTML = `
     <div class="card mission-card">
@@ -333,10 +343,7 @@ async function renderPlayerDay(app, gameId, playerId, requestedDay) {
   `;
 
   // Inline animation — første gang spilleren ser dette dags resultat
-  const animKey  = `anim_seen_${gameId}_${playerId}`;
-  const lastSeen = parseInt(localStorage.getItem(animKey) || '0', 10);
-  const animDay  = game.currentDay - 1;
-  if (animDay >= 1 && animDay > lastSeen && requestedDay === game.currentDay) {
+  if (willAnimate) {
     localStorage.setItem(animKey, String(animDay));
     animatePlayerDay(lbData.rows, isZombiePhase);
   }
